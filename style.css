@@ -1126,3 +1126,11 @@ header.top .switch .switch__btn.is-active { font-size: clamp(13px, 1.05vw, 15px)
 @media (max-width: 899px) { header.top .switch .switch__btn.is-active { font-size: 10px !important; } }
 @media (max-width: 430px) { header.top .switch .switch__btn.is-active { font-size: 9.4px !important; } }
 @media (max-width: 380px) { header.top .switch .switch__btn.is-active { font-size: 8.6px !important; } }
+
+/* v46: iPhone Duo (unfolded 626–669 pt wide, ratio 1.42) and other tablet-like phones — two columns of films between 600 and 899 px; wide cards stay full width */
+@media (min-width: 600px) and (max-width: 899px) {
+  .grid .card:not(.s-12) { grid-column: span 6; }
+}
+/* phones / Duo: the timecode HUD only lives over the header film, and the title block clears it */
+@media (max-width: 899px) { body:not(.at-hero) .hud { opacity: 0; pointer-events: none; } }
+@media (max-width: 899px) and (min-height: 501px) { .hero__content { bottom: calc(var(--lb) + 52px + clamp(18px, 3.5vh, 44px)); } }
